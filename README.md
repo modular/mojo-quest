@@ -205,8 +205,8 @@ focused concept (the same `# Mojo concept:` line that heads its solution in
 
 ### MQ-9xx — Unsafe pointers & testing
 
-- **MQ-901** — allocating uninitialized heap memory with the module-level
-  function `unsafe_alloc[T](n)`.
+- **MQ-901** — allocating uninitialized heap memory with `alloc` and a
+  `Layout`, and freeing it with `dealloc`.
 - **MQ-903** — pointer offset indexing (`ptr[unsafe_offset=i]`).
 - **MQ-950** — `assert_equal` from the `testing` module.
 - **MQ-951** — the `assert_raises` context manager.

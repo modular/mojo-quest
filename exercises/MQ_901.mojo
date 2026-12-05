@@ -10,15 +10,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # ===----------------------------------------------------------------------=== #
-# Mojo concept: Use the free function `unsafe_alloc[T](n)` to allocate space for `n` uninitialized values of `T`
-from std.memory.alloc import unsafe_alloc
+# Mojo concept: Use the free function `alloc(Layout[T].single())` to allocate space for one uninitialized value of `T`
+from std.memory import Layout, dealloc
 
 
 def main():
     # Stage a single encoder reading in a scratch buffer.
-    var ptr = unsafe_alloc[Int](1)
+    var allocation = alloc(Layout[Int].single())
+    var ptr = allocation.unsafe_ptr()
     ptr.unsafe_write(copy=99)
     var value = ptr[]
     print("Encoder count:", value)
     ptr.unsafe_deinit_pointee()
-    ptr.unsafe_free()
+    dealloc(allocation^)

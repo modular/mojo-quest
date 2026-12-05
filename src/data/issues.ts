@@ -2430,35 +2430,37 @@ def main():
   },
   {
     id: 'MQ-901',
-    concept: "Use the free function `unsafe_alloc[T](n)` to allocate space for `n` uninitialized values of `T`",
+    concept: "Use the free function `alloc(Layout[T].single())` to allocate space for one uninitialized value of `T`",
     title: 'Allocate the encoder-sample scratch buffer',
     topic: 'Pointers',
     priority: 'High',
-    docUrl: 'https://mojolang.org/docs/std/memory/alloc/unsafe_alloc/',
+    docUrl: `${DOCS}/pointers/using-pointers/#allocating-memory`,
     file: 'src/scratch.mojo',
     description:
-      '`unsafe_alloc[T](n)` reserves space for `n` uninitialized values of ' +
-      '`T` and hands back a `Pointer` to it. The driver stages a single ' +
-      'encoder reading in a one-slot scratch buffer: allocate, initialize the ' +
-      'pointee, read it back with `[]`, then destroy it and free the storage. ' +
-      'The allocation call never says what it is allocating, so it will not ' +
-      'compile.\n\n' +
-      'Example: `var p = unsafe_alloc[SomeType](n)`',
-    starter: `from std.memory.alloc import unsafe_alloc
+      '`alloc(layout)` reserves space for uninitialized values and hands ' +
+      'back an `Allocation` that owns it. A `Layout[T]` says what to ' +
+      'allocate, and `Layout[T].single()` describes one value of `T`. The ' +
+      'driver stages a single encoder reading in a one-slot scratch buffer: ' +
+      'allocate, initialize the pointee through `unsafe_ptr()`, read it back ' +
+      'with `[]`, then destroy it and free the storage with `dealloc`. The ' +
+      'layout never says what it describes, so it will not compile.\n\n' +
+      'Example: `var a = alloc(Layout[SomeType].single())`',
+    starter: `from std.memory import Layout, dealloc
 
 
 def main():
     # Stage a single encoder reading in a scratch buffer.
     # BUG: allocate, write the value, read it back, then release it.
-    var ptr = unsafe_alloc(1)
+    var allocation = alloc(Layout.single())
+    var ptr = allocation.unsafe_ptr()
     ptr.unsafe_write(copy=99)
     var value = ptr[]
     print("Encoder count:", value)
     ptr.unsafe_deinit_pointee()
-    ptr.unsafe_free()
+    dealloc(allocation^)
 `,
     validation: { kind: 'run', expectedStdout: 'Encoder count: 99' },
-    hint: 'You need to tell `unsafe_alloc` what type to allocate, so it can work out the size. Give it the element type as a parameter in brackets, before the count. Everything after the allocation is already correct.',
+    hint: 'You need to tell `Layout` what type it describes, so `alloc` can work out the size. Give it the element type as a parameter in brackets, before `.single()`. Everything after the allocation is already correct.',
   },
   {
     id: 'MQ-903',
@@ -2474,12 +2476,16 @@ def main():
       '20 at index 1 (initialized with `unsafe_write`), then should print the second slot (20). But it reads index ' +
       '0, so it prints 10. Fix the index it dereferences.\n\n' +
       'Example: `ptr[unsafe_offset=i]` reads the element at offset `i`.',
-    starter: `def main():
-    var ptr = alloc[Int]({count = 2}).unsafe_leak()
+    starter: `from std.memory import dealloc
+
+
+def main():
+    var allocation = alloc[Int]({length = 2})
+    var ptr = allocation.unsafe_ptr()
     ptr.unsafe_offset(0).unsafe_write(10)
     ptr.unsafe_offset(1).unsafe_write(20)
     print("second:", ptr[unsafe_offset=0])
-    ptr.unsafe_free()
+    dealloc(allocation^)
 `,
     validation: { kind: 'run', expectedStdout: 'second: 20' },
     hint: 'The second slot lives at index 1, not 0 — dereference that index instead.',

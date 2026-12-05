@@ -11,9 +11,13 @@
 # limitations under the License.
 # ===----------------------------------------------------------------------=== #
 # Mojo concept: With space for multiple values, `ptr[unsafe_offset=i]` accesses the element at offset `i`
+from std.memory import dealloc
+
+
 def main():
-    var ptr = alloc[Int]({count = 2}).unsafe_leak()
+    var allocation = alloc[Int]({length = 2})
+    var ptr = allocation.unsafe_ptr()
     ptr.unsafe_offset(0).unsafe_write(10)
     ptr.unsafe_offset(1).unsafe_write(20)
     print("second:", ptr[unsafe_offset=1])
-    ptr.unsafe_free()
+    dealloc(allocation^)
