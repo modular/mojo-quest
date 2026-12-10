@@ -2445,7 +2445,7 @@ def main():
       'with `[]`, then destroy it and free the storage with `dealloc`. The ' +
       'layout never says what it describes, so it will not compile.\n\n' +
       'Example: `var a = alloc(Layout[SomeType].single())`',
-    starter: `from std.memory import Layout, dealloc
+    starter: `from std.memory import alloc, Layout, dealloc
 
 
 def main():
@@ -2476,11 +2476,11 @@ def main():
       '20 at index 1 (initialized with `unsafe_write`), then should print the second slot (20). But it reads index ' +
       '0, so it prints 10. Fix the index it dereferences.\n\n' +
       'Example: `ptr[unsafe_offset=i]` reads the element at offset `i`.',
-    starter: `from std.memory import dealloc
+    starter: `from std.memory import alloc, dealloc
 
 
 def main():
-    var allocation = alloc[Int]({length = 2})
+    var allocation = alloc[Int]({count = 2})
     var ptr = allocation.unsafe_ptr()
     ptr.unsafe_offset(0).unsafe_write(10)
     ptr.unsafe_offset(1).unsafe_write(20)

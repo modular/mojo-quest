@@ -11,7 +11,7 @@
 # limitations under the License.
 # ===----------------------------------------------------------------------=== #
 # Mojo concept: Use the free function `alloc(Layout[T].single())` to allocate space for one uninitialized value of `T`
-from std.memory import Layout, dealloc
+from std.memory import alloc, Layout, dealloc
 
 
 def main():
