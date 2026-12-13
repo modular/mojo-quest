@@ -2464,18 +2464,18 @@ def main():
   },
   {
     id: 'MQ-903',
-    concept: "With space for multiple values, `ptr[unsafe_offset=i]` accesses the element at offset `i`",
+    concept: "With space for multiple values, `ptr.unsafe_offset(i)[]` accesses the element at offset `i`",
     title: 'Read the right slot of the scratch buffer',
     topic: 'Pointers',
     priority: 'High',
     docUrl: `${DOCS}/pointers/using-pointers/#storing-multiple-values`,
     file: 'src/ptr_index.mojo',
     description:
-      'When a pointer has space for multiple values, `ptr[unsafe_offset=i]` accesses ' +
+      'When a pointer has space for multiple values, `ptr.unsafe_offset(i)[]` accesses ' +
       'element at offset `i`. This two-slot heap buffer stores 10 at index 0 and ' +
       '20 at index 1 (initialized with `unsafe_write`), then should print the second slot (20). But it reads index ' +
       '0, so it prints 10. Fix the index it dereferences.\n\n' +
-      'Example: `ptr[unsafe_offset=i]` reads the element at offset `i`.',
+      'Example: `ptr.unsafe_offset(i)[]` reads the element at offset `i`.',
     starter: `from std.memory import alloc, dealloc
 
 
@@ -2484,7 +2484,7 @@ def main():
     var ptr = allocation.unsafe_ptr()
     ptr.unsafe_offset(0).unsafe_write(10)
     ptr.unsafe_offset(1).unsafe_write(20)
-    print("second:", ptr[unsafe_offset=0])
+    print("second:", ptr.unsafe_offset(0)[])
     dealloc(allocation^)
 `,
     validation: { kind: 'run', expectedStdout: 'second: 20' },
