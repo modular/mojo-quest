@@ -12,7 +12,7 @@
 # ===----------------------------------------------------------------------=== #
 # Mojo concept: A docstring is a string literal in triple quotes placed as the first statement in a function body
 def log_command(name: String) -> String:
-    """Return a log line announcing the command being dispatched."""
+    """Returns a log line announcing the command being dispatched."""
     return "Dispatching command: " + name
 
 
