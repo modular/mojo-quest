@@ -1,6 +1,7 @@
 import type { Issue } from './types'
 
 const DOCS = 'https://mojolang.org/docs/manual'
+const REF = 'https://mojolang.org/docs/reference'
 
 /**
  * Player-facing tickets for the MQ Robotics autonomy platform, sequenced to
@@ -81,7 +82,7 @@ print("MQ Robotics nav stack online")
     title: 'Define the heartbeat function',
     topic: 'Functions',
     priority: 'High',
-    docUrl: `${DOCS}/functions/#anatomy-of-a-function`,
+    docUrl: `${REF}/function-declarations/#syntax`,
     file: 'src/heartbeat.mojo',
     description:
       'The watchdog calls `heartbeat()`, but its definition is missing the `def` ' +
@@ -104,7 +105,7 @@ def main():
     title: 'Annotate the occupancy-grid size helper',
     topic: 'Functions',
     priority: 'High',
-    docUrl: `${DOCS}/functions/#function-arguments`,
+    docUrl: `${REF}/function-declarations/#syntax`,
     file: 'src/grid.mojo',
     description:
       "`grid_cells` multiplies an occupancy grid's rows and columns, but its " +
@@ -129,7 +130,7 @@ def main():
     title: 'Implement the ring-buffer capacity helper',
     topic: 'Functions',
     priority: 'High',
-    docUrl: `${DOCS}/functions/#return-values`,
+    docUrl: `${REF}/function-declarations/#return-type`,
     file: 'src/ring_buffer.mojo',
     description:
       'When a sensor ring buffer fills up, the ingest loop grows it by doubling ' +
@@ -185,7 +186,7 @@ def main():
     title: 'Pass the speed limits by keyword',
     topic: 'Functions',
     priority: 'Medium',
-    docUrl: `${DOCS}/functions/#keyword-arguments`,
+    docUrl: `${REF}/function-declarations/#markers`,
     file: 'src/limits_set.mojo',
     description:
       '`set_limits` takes `max_speed` then `max_accel`, but the call passes `5` ' +
@@ -214,7 +215,7 @@ def main():
     title: 'Give the spin-up ramp a default',
     topic: 'Functions',
     priority: 'High',
-    docUrl: `${DOCS}/functions/#optional-arguments`,
+    docUrl: `${REF}/function-declarations/#default-values`,
     file: 'src/spin_up.mojo',
     description:
       'The motor spin-up helper should take an optional ramp time, but `ramp_ms` ' +
@@ -239,7 +240,7 @@ def main():
     title: 'Pass the keyword-only diagnostic flag',
     topic: 'Functions',
     priority: 'Medium',
-    docUrl: `${DOCS}/functions/#positional-only-and-keyword-only-arguments`,
+    docUrl: `${REF}/function-declarations/#markers`,
     file: 'src/diag.mojo',
     description:
       '`run_diagnostic` declares `verbose` after a bare `*`, which makes it ' +
@@ -264,7 +265,7 @@ def main():
     title: 'Sum a variadic list of readings',
     topic: 'Functions',
     priority: 'Medium',
-    docUrl: `${DOCS}/functions/#variadic-arguments`,
+    docUrl: `${REF}/function-declarations/#variadic-arguments`,
     file: 'src/sum_readings.mojo',
     description:
       '`total` should accept any number of `Int` readings and add them up, but ' +
@@ -292,7 +293,7 @@ def main():
     title: 'Stub out the self-test routine',
     topic: 'Functions',
     priority: 'High',
-    docUrl: `${DOCS}/functions/#anatomy-of-a-function`,
+    docUrl: `${REF}/simple-statements/#the-pass-statement`,
     file: 'src/self_test.mojo',
     description:
       '`run_self_test` is a stub that is not implemented yet, and its body is ' +
@@ -318,7 +319,7 @@ def main():
     title: 'Overload the footprint helper',
     topic: 'Functions',
     priority: 'Medium',
-    docUrl: `${DOCS}/functions/#overloaded-functions`,
+    docUrl: `${REF}/function-overloads/`,
     file: 'src/footprint.mojo',
     description:
       '`footprint` computes a square chassis footprint from one side, but the ' +
@@ -344,7 +345,7 @@ def main():
     title: 'Propagate a raising sensor read',
     topic: 'Functions',
     priority: 'Medium',
-    docUrl: `${DOCS}/functions/#raising-and-non-raising-functions`,
+    docUrl: `${REF}/function-declarations/#effects`,
     file: 'src/sensor_read.mojo',
     description:
       '`read_sensor` is declared `raises`. `main` calls it but is not marked ' +
