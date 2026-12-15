@@ -1397,7 +1397,7 @@ def main():
     title: 'Read the calibration profile with a `with` block',
     topic: 'Context Managers',
     priority: 'High',
-    docUrl: `${DOCS}/errors/#use-a-context-manager`,
+    docUrl: `${DOCS}/errors/context-managers/`,
     file: 'src/calibration.mojo',
     description:
       'MQ Robotics keeps the active calibration profile on disk. The reader opens ' +
