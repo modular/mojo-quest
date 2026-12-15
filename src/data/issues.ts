@@ -794,7 +794,7 @@ def main() raises:
     docUrl: `${DOCS}/operators/#exponentiation`,
     dayDocUrls: [
       { label: 'Operators', url: `${DOCS}/operators/` },
-      { label: 'Control flow', url: `${DOCS}/control-flow/` },
+      { label: 'Compound statements', url: `${REF}/compound-statements/` },
     ],
     file: 'src/exponent.mojo',
     description:
@@ -1044,7 +1044,7 @@ def main():
     title: 'Route deep task queues to the backup core',
     topic: 'Control Flow',
     priority: 'High',
-    docUrl: `${DOCS}/control-flow/#the-if-statement`,
+    docUrl: `${REF}/compound-statements/#if-statements`,
     file: 'src/scheduler_route.mojo',
     description:
       'An `if` statement runs its indented block only when its boolean condition ' +
@@ -1073,7 +1073,7 @@ def main():
     title: 'Stop the reconnect loop from spinning forever',
     topic: 'Control Flow',
     priority: 'High',
-    docUrl: `${DOCS}/control-flow/#the-while-statement`,
+    docUrl: `${REF}/compound-statements/#while-loops`,
     file: 'src/reconnect.mojo',
     description:
       'A `while` loop repeats its block as long as its boolean condition stays ' +
@@ -1099,7 +1099,7 @@ def main():
     title: 'Skip reserved slots in the loop scheduler',
     topic: 'Control Flow',
     priority: 'High',
-    docUrl: `${DOCS}/control-flow/#for-loop-control-statements`,
+    docUrl: `${REF}/simple-statements/#control-flow-with-break-and-continue-statements`,
     file: 'src/loop_scheduler.mojo',
     description:
       'Every third slot is reserved for the control loop and should be skipped, so ' +
@@ -1123,7 +1123,7 @@ def main():
     title: 'Add the cruise power tier',
     topic: 'Control Flow',
     priority: 'High',
-    docUrl: `${DOCS}/control-flow/#the-if-statement`,
+    docUrl: `${REF}/compound-statements/#if-statements`,
     file: 'src/power_mode.mojo',
     description:
       '`power_mode` should pick one of three tiers from the battery `level`, but ' +
@@ -1154,7 +1154,7 @@ def main():
     title: 'Step through every other slot',
     topic: 'Control Flow',
     priority: 'Medium',
-    docUrl: `${DOCS}/control-flow/#iterating-ranges`,
+    docUrl: `${REF}/compound-statements/#for-loops`,
     file: 'src/range_step.mojo',
     description:
       'A `range(start, stop, step)` produces the integers from `start` up to (but ' +
@@ -1178,7 +1178,7 @@ def main():
     title: 'Mutate readings in place while iterating',
     topic: 'Control Flow',
     priority: 'Medium',
-    docUrl: `${DOCS}/control-flow/#iterating-using-references`,
+    docUrl: `${REF}/compound-statements/#loop-variable-bindings`,
     file: 'src/iter_ref.mojo',
     description:
       'Each reading should be bumped by 10 in place, but a plain `for r in ' +
@@ -1202,7 +1202,7 @@ def main():
     title: 'Sum every point in the scan batch',
     topic: 'Iterators',
     priority: 'High',
-    docUrl: `${DOCS}/control-flow/#iterating-over-mojo-collections`,
+    docUrl: `${REF}/compound-statements/#for-loops`,
     file: 'src/scan_meter.mojo',
     description:
       'Every collection type in the `collections` module supports `for`-loop ' +
@@ -1231,7 +1231,7 @@ def main():
     title: 'Decode the drive-mode codes',
     topic: 'Control Flow',
     priority: 'High',
-    docUrl: `${DOCS}/control-flow/#the-match-statement`,
+    docUrl: `${REF}/compound-statements/#match-statements`,
     file: 'src/drive_mode.mojo',
     description:
       '`mode_name` decodes a drive-mode code with a `match` statement, but ' +
@@ -1267,7 +1267,7 @@ def main():
     title: 'Report the battery charge when there is one',
     topic: 'Control Flow',
     priority: 'Medium',
-    docUrl: `${DOCS}/control-flow/#matching-optional-values`,
+    docUrl: `${REF}/compound-statements/#if-case`,
     file: 'src/battery_report.mojo',
     description:
       '`describe` gets an `Optional[Int]` battery reading. When a reading is ' +
