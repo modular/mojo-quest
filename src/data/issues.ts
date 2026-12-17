@@ -1582,7 +1582,7 @@ def main():
     title: 'Hand off a move-only handle',
     topic: 'Structs',
     priority: 'Medium',
-    docUrl: `${DOCS}/values/ownership/#transfer-arguments-var-and-`,
+    docUrl: `${DOCS}/values/#functions-taking-ownership`,
     file: 'src/move_only.mojo',
     description:
       '`FileHandle` is `Movable` but not `Copyable` — a move-only type. `take` ' +
@@ -1791,7 +1791,7 @@ def main():
     title: 'Let the odometer update the running total',
     topic: 'Value Semantics',
     priority: 'High',
-    docUrl: `${DOCS}/values/ownership/#mutable-arguments-mut`,
+    docUrl: `${DOCS}/values/#functions-taking-mutable-references`,
     dayDocUrls: [
       { label: 'Values & ownership', url: `${DOCS}/values/` },
     ],
@@ -1821,7 +1821,7 @@ def main():
     title: 'Transfer the map buffer into the loader',
     topic: 'Ownership',
     priority: 'High',
-    docUrl: `${DOCS}/values/ownership/#transfer-arguments-var-and-`,
+    docUrl: `${DOCS}/values/#functions-taking-ownership`,
     file: 'src/map_loader.mojo',
     description:
       '`load_map` takes ownership of its argument (`var cells`). Unlike a ' +
